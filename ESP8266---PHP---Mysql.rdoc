@@ -79,3 +79,30 @@ String tempo = String(tempo_conv);
    }
  
   // Wait before scanning again
+
+Segue código PHP
+<?php
+
+$rssi = $_POST['rssi'];
+$ap_mac = $_POST['ap_mac'];
+$esp_mac = $_POST['esp_mac'];
+$tempo = $_POST['tempo'];
+echo "RSSI é:".$rssi;
+echo "AP_MAC:".$ap_mac;
+echo "ESP MAC:".$esp_mac;
+echo "TEMPO:".$tempo;
+$data_hora=date('d:m:y-H:i:s');
+//echo "TIME:".$time;
+
+$conecta = mysqli_connect("IPSERVIDOR", "USUARIO", "SENHA","BANCO") or print (mysql_error()); 
+print "Conexão OK!";
+
+mysqli_query($conecta,"INSERT INTO fingerprint (fin_rssi, fin_tempo,ap_ap_mac,ancora_an_mac,fi$
+mysqli_close($conecta);
+
+
+?>
+
+
+
+
